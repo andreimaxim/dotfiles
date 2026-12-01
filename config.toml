@@ -13,6 +13,9 @@ show_env = true
 show_tools = false
 truncate = false
 
+[settings.self_update]
+auto = true
+
 [tools]
 node = "24"
 rust = "stable"
