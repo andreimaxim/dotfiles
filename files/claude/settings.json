@@ -33,19 +33,6 @@
   "spinnerTipsEnabled": false,
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
-  "modelSettings": {
-    "claude-fable-5-1": {
-      "effortLevel": "high",
-      "autoCompactWindow": 473000
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "high",
-      "autoCompactWindow": 473000
-    },
-    "claude-haiku-5-5": {
-      "autoCompactWindow": 473000
-    }
-  },
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
   "agent": "andreimaxim",
