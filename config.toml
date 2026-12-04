@@ -39,6 +39,8 @@ go = "latest"
 fnox = "latest"
 age = "latest"
 claude = { version = "latest", auto_update = true, minimum_release_age = "0s" }
+agy = { version = "latest", auto_update = true, minimum_release_age = "0s" }
+codex = { version = "latest", auto_update = true, minimum_release_age = "0s" }
 uv = "latest"
 terraform = "latest"
 
