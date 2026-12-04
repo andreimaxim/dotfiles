@@ -22,7 +22,6 @@
   "worktree": {
     "baseRef": "fresh"
   },
-  "disableRemoteControl": true,
   "disableWorkflows": false,
   "workflowKeywordTriggerEnabled": false,
   "enabledPlugins": {
@@ -74,7 +73,6 @@
   "idleCompaction": false,
   "switchModelsOnFlag": true,
   "fileCheckpointingEnabled": false,
-  "remoteControlAtStartup": false,
   "crossSessionInbound": "accept",
   "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": false,
