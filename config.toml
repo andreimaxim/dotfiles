@@ -43,6 +43,8 @@ agy = { version = "latest", auto_update = true, minimum_release_age = "0s" }
 codex = { version = "latest", auto_update = true, minimum_release_age = "0s" }
 uv = "latest"
 terraform = "latest"
+snyk = "latest"
+newrelic = "latest"
 
 [bootstrap.packages]
 "apt:git" = "latest"
@@ -109,13 +111,15 @@ terraform = "latest"
 "~/.local/bin/mise-project-exec" = { source = "files/bin/mise-project-exec", mode = "symlink" }
 
 [tasks.bootstrap]
-description = "Seed Git configuration and enable Docker"
+description = "Seed Git and Antigravity CLI configuration and enable Docker"
 run = '''
 set -eu
 
+config_root=${XDG_CONFIG_HOME:-$HOME/.config}/mise
+
 mkdir -p "$HOME/.config/git"
 git_config=$HOME/.config/git/config
-git_config_source=files/git/config
+git_config_source=$config_root/files/git/config
 
 # Preserve later machine-specific edits. Convert the symlink created by older
 # versions of this bootstrap into a regular file without changing its contents.
@@ -130,6 +134,16 @@ elif [ ! -e "$git_config" ] && [ ! -L "$git_config" ]; then
   install -m 600 "$git_config_source" "$git_config"
 fi
 
+# Antigravity CLI atomically rewrites settings.json with machine-local state
+# (trustedWorkspaces, model, approvals), so seed it once instead of symlinking.
+mkdir -p "$HOME/.gemini/antigravity-cli"
+agy_settings=$HOME/.gemini/antigravity-cli/settings.json
+agy_settings_source=$config_root/files/agy/settings.json
+
+if [ ! -e "$agy_settings" ] && [ ! -L "$agy_settings" ]; then
+  install -m 600 "$agy_settings_source" "$agy_settings"
+fi
+
 if [ "$(cat /proc/1/comm 2>/dev/null || true)" != systemd ]; then
   cat >&2 <<'EOF'
 WSL systemd is required. Add this to /etc/wsl.conf:
@@ -142,7 +156,10 @@ EOF
   exit 1
 fi
 
-sudo systemctl enable --now docker.service
+if ! systemctl is-enabled --quiet docker.service ||
+   ! systemctl is-active --quiet docker.service; then
+  sudo systemctl enable --now docker.service
+fi
 if ! id -nG "$USER" | tr ' ' '\n' | grep -Fxq docker; then
   sudo usermod -aG docker "$USER"
 fi

@@ -5,9 +5,9 @@ bootstrap and apt.
 
 - `config.toml` is the global mise config for a checkout at `~/.config/mise`.
 - Literal deployable dotfiles live under `files/`; keep `[dotfiles]` sources
-  explicit. `files/git/config` is a one-time seed rather than a deployed
-  symlink. Windows-only configuration belongs under `files/windows/` and must
-  not be deployed into WSL.
+  explicit. `files/git/config` and `files/agy/settings.json` are one-time seeds
+  rather than deployed symlinks. Windows-only configuration belongs under
+  `files/windows/` and must not be deployed into WSL.
 - Projects use only `.ruby-version` and `.env`.
 - Docker and native database clients are installed globally; projects own their
   PostgreSQL, Redis, and other service containers.

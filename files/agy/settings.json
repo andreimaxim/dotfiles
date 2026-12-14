@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "allowNonWorkspaceAccess": true,
+  "permissions": {
+    "allow": [
+      "read_file(/home/andrei/.local/share/mise)",
+      "read_file(/home/andrei/.config/mise)",
+      "read_file(/home/andrei/.local/bin)"
+    ]
+  }
+}

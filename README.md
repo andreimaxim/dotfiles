@@ -53,6 +53,13 @@ alone. Back up an existing `~/.claude/settings.json` before replacing it; the
 normal dotfile conflict checks apply. Claude Code itself must already be
 installed and authenticated.
 
+## Antigravity CLI
+
+Bootstrap seeds `~/.gemini/antigravity-cli/settings.json` from
+`files/agy/settings.json` only when it does not already exist. It is not
+symlinked because `agy` atomically rewrites `settings.json` at startup and
+stores machine-local state (`trustedWorkspaces`, `model`, approvals) there.
+
 ## Projects
 
 Projects use only `.ruby-version` and `.env`. Native mise activation discovers
